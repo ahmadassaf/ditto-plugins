@@ -1,28 +1,60 @@
 {
   "name": "ditto-plugins",
-  "version": "1.0.0",
-  "description": "A set of plugins for Ditto 👻 | Easily map anything to JSON",
+  "version": "2.0.0",
+  "description": "Plugins for Ditto 👻: every json-ditto plugin plus five legacy plugins json-ditto no longer ships",
   "main": "index.js",
+  "types": "index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./index.d.ts",
+      "default": "./index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "index.js",
+    "index.d.ts",
+    "plugins/",
+    "CHANGELOG.md",
+    "LICENSE"
+  ],
   "scripts": {
     "test": "mocha test/index.js",
-    "performance": "node --allow-natives-syntax ./node_modules/mocha/bin/_mocha --reporter mocha-performance ./test/index.js",
-    "cover": "NODE_ENV=test istanbul cover _mocha -- -R spec test/index.js",
+    "coverage": "c8 --check-coverage --lines 100 --branches 100 --functions 100 --statements 100 mocha test/index.js",
+    "test:types": "tsc -p test/types",
     "lint": "eslint ."
+  },
+  "engines": {
+    "node": ">=20"
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com:BeameryHQ/Ditto.git"
+    "url": "git+https://github.com/ahmadassaf/ditto-plugins.git"
   },
+  "bugs": {
+    "url": "https://github.com/ahmadassaf/ditto-plugins/issues"
+  },
+  "homepage": "https://github.com/ahmadassaf/ditto-plugins#readme",
+  "keywords": [
+    "json-ditto",
+    "ditto",
+    "plugins",
+    "mapping",
+    "transform"
+  ],
+  "author": "Ahmad Assaf",
   "license": "ISC",
-  "dependencies": {
-    "beam-uri": "^2.1.1",
-    "humanparser": "^1.10.0",
-    "joi": "^14.3.1",
-    "lodash": "^4.5.1",
-    "moment": "^2.15.0",
-    "uuid": "^3.3.2"
+  "peerDependencies": {
+    "json-ditto": "^2.0.0"
   },
   "devDependencies": {
-    "mocha": "^6.0.2"
+    "@eslint/js": "^10.0.1",
+    "@types/node": "^26.6.12",
+    "c8": "^12.0.0",
+    "eslint": "^10.17.0",
+    "globals": "^17.15.0",
+    "json-ditto": "github:ahmadassaf/json-ditto#e41cba8577a4756253fbf9e710c45d582a036df3",
+    "mocha": "^12.0.3",
+    "typescript": "^7.1.2"
   }
 }
