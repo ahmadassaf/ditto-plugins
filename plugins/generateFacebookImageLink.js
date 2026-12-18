@@ -2,15 +2,14 @@
 
 /**
  * @function generateFacebookImageLink
- * @description Generate a link for the Facebook profile photo based on the facebook ID
- *
- * @param {String} Facebook profile ID
- * @returns {String}
+ * @description Graph API URL of a Facebook profile picture. Facebook requires an access token
+ * for most profiles, so treat the result as a link to resolve, not a public image.
+ * @param {String} id Facebook profile id or username
+ * @returns {String|null}
  */
 function generateFacebookImageLink(id) {
-	if (!!id && typeof(id) === "string") {
-    	return "http://graph.facebook.com/" + id + "/picture?type=large"
-	} else return null;
+    if (typeof id !== 'string' || !id.trim()) return null;
+    return `https://graph.facebook.com/${encodeURIComponent(id.trim())}/picture?type=large`;
 }
 
 module.exports = generateFacebookImageLink;

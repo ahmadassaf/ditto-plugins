@@ -1,28 +1,26 @@
 'use strict';
 
 const crypto = require('crypto');
-const _      = require('lodash');
 
 /**
  * @function generateCleanId
- * @description Create an md5 hash based on concatentating passed String Values
- * Since we might be passing one or more (n) strings, we will use `arguments`
- *
- * @returns {String} result the concatenated cleaned string
+ * @description MD5 hash of the string arguments after removing punctuation, line breaks and
+ * surrounding commas, dots and spaces, collapsing whitespace and lower-casing. Arrays are flattened one level, as in 1.x.
+ * @returns {String|null}
  */
-function generateCleanId() {
+function generateCleanId(...args) {
+    const fields = args.flat().filter(value => typeof value === 'string');
+    if (!fields.length) return null;
 
-	let idFields = _.remove(_.flatten(_.values(arguments)), _.isString);
+    const cleaned = fields.join(' ')
+        .replace(/[`~$^*¦_|+=?;:'"<>{}[\]\\/]/g, '')
+        .replace(/[\n\t\r]/g, '')
+        .replace(/^[,.\s]+|[,.\s]+$/g, '')
+        .replace(/\s\s+/g, ' ')
+        .toLowerCase()
+        .trim();
 
-	if (!!idFields && !!idFields.length) {
-		const cleanedSourceString = idFields.join(' ')
-            .toString().replace(/[`~$^*¦_|+\=?;:'"<>\{\}\[\]\\\/]/gi, '')
-            .replace(/[\n\t\r]/g,"")
-            .replace(/^[,.\s]+|[,.\s]+$/g, "")
-            .replace(/\s\s+/g,' ')
-            .toLowerCase().trim();
-	    return crypto.createHash('md5').update(cleanedSourceString).digest("hex")
-	} else return null;
+    return crypto.createHash('md5').update(cleaned).digest('hex');
 }
 
 module.exports = generateCleanId;

@@ -1,22 +1,18 @@
 'use strict';
 
-const _ = require('lodash');
+const languages = require('./data/languages.json');
 
-const languages = require('./data/languages.json')
+const byCode = new Map(languages.map(language => [language.code, language.name]));
 
 /**
  * @function getLanguageFromCode
- * @description Get the language displayName from Code
- *
- * @param {String} source the langauage code
- * @returns {String}
+ * @description English name of a language from its ISO 639-1 code: `fr` → `French`.
+ * @param {String} source the language code (case and surrounding whitespace are ignored)
+ * @returns {String|null}
  */
 function getLanguageFromCode(source) {
-
-	if (!source || typeof(source) !== "string") return null;
-
-    const language = languages.find($ => $.code === source.replace(/\s\s+/g,"").trim().toLowerCase()) || { code:'', name: null, nativeName: '' };
-    return language.name;
+    if (typeof source !== 'string') return null;
+    return byCode.get(source.trim().toLowerCase()) || null;
 }
 
 module.exports = getLanguageFromCode;
